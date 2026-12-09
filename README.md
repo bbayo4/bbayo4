@@ -1,6 +1,12 @@
 # Hi, I’m Buba
 
-I’m a senior software engineer in Vancouver, Washington, with 10+ years of experience building web and mobile products. I led the team that shipped Beacon Building Products’ first customer mobile app. At QXO, I worked on what happens after a customer taps “buy,” from securing checkout to showing when a delivery will arrive.
+I’m a senior software engineer in Vancouver, Washington, with 10+ years of experience building customer-facing mobile and web applications. I work across the stack, from React, React Native, and TypeScript interfaces to the backend services that power them.
+
+At Beacon Building Products and QXO, I built features that helped customers manage orders, track deliveries, and get quotes. My work also included geospatial search and AI-powered product discovery.
+
+I worked with product and engineering teams to understand business requirements, design systems we could maintain, integrate backend services, and improve reliability in production.
+
+I start with what the customer is trying to do. That shapes my decisions about architecture, performance, security, and how we keep the service reliable once it’s live.
 
 [Portfolio](https://bubabayo.com) · [LinkedIn](https://www.linkedin.com/in/bubabayo-734887132/)
 
