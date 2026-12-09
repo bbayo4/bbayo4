@@ -8,7 +8,7 @@ I worked with product and engineering teams to understand business requirements,
 
 I start with what the customer is trying to do. That shapes my decisions about architecture, performance, security, and how we keep the service reliable once it’s live.
 
-[Portfolio](https://bubabayo.com) · [LinkedIn](https://www.linkedin.com/in/buba-bayo-734887132/)
+[Portfolio](https://sysbub.com/) · [LinkedIn](https://www.linkedin.com/in/buba-bayo-734887132/)
 
 ## What I’m building
 
