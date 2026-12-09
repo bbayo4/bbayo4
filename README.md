@@ -8,10 +8,23 @@ I’m a senior software engineer in Vancouver, Washington, with 10+ years of exp
 
 **Nyam Platform** · Independent project · 2024–present
 
-Nyam is a multi-tenant commerce platform with web and mobile apps for customers, businesses, drivers, and operations teams. I built its NestJS API and two features that connect language models to live commerce data.
+I’m building Nyam for local commerce and delivery in The Gambia. Customers order from nearby shops, merchants manage their catalogs, couriers handle deliveries, and an operations team supports all three.
 
-- **Catalog discovery.** I combined keyword search with vector search in PostgreSQL using pgvector. The Discovery Assistant checks live catalog eligibility and draws its suggestions from the matching items.
-- **Order Copilot.** The copilot answers order questions through authorized, read-only tools. I validate its structured responses and use a deterministic fallback when validation fails.
+### AI features
+
+- **Order Copilot.** A customer can ask “Where’s my order?” or “What happened to my refund?” I built a Claude tool-calling loop with three read-only tools scoped to the customer’s order. `read_order_snapshot` checks payment, delivery windows, and delays. `read_timeline` explains what happened and who acted. `read_refunds_claims` checks refund amounts and claim status. The API validates the model’s answer against the allowed responses and next steps. If the model times out, the customer still gets an update derived from the order data.
+- **Discovery Assistant.** A shopper can ask for a meal within a budget or enough food for a group. I combined keyword search with Voyage AI embeddings in PostgreSQL using pgvector. The backend checks live catalog eligibility, then gives Claude a shortlist to rank. It verifies the reasons shown to the shopper, such as price or serving count, and can return the original search results if the model is unavailable.
+- **Merchant Catalog Copilot.** A merchant can paste a price list or CSV to draft items in their shop’s own categories. During onboarding, they can also upload a menu photo or PDF. The model extracts names and prices, the API validates each line, and the merchant reviews the draft before saving it.
+- **AI-assisted code review.** I built a pull-request reviewer with separate correctness and security agents. It gives each agent the diff and relevant code context, validates their structured findings, and posts the review to GitHub.
+
+### Backend and engineering tools
+
+| Area | How I built it |
+| --- | --- |
+| Commerce API | A multi-tenant REST API in TypeScript, Node.js, and NestJS handles catalogs, orders, payments, refunds, merchant payouts, dispatch, and notifications. Three web apps and two Expo mobile apps share a TypeScript SDK. |
+| Data and AI services | PostgreSQL and Knex handle application data and migrations. pgvector indexes catalog embeddings. The NestJS API runs the assistants through the Anthropic SDK, with Zod for validation. An auxiliary Python service uses FastAPI, Pydantic, and Uvicorn for health and model-registry endpoints. |
+| Testing and evaluation | Catalog extraction evaluations exercise the importer. Automated tests cover order tool calls, discovery fallbacks, and the embedding pipeline. Playwright exercises end-to-end flows, and pytest, Ruff, and mypy check the Python service. |
+| Delivery and observability | I use pnpm workspaces, Docker Compose, and GitHub Actions for development, builds, and delivery. OpenTelemetry traces model calls and token use, with Datadog dashboards and GCP monitoring for operations. |
 
 ## Recent experience
 
