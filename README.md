@@ -1,4 +1,4 @@
-# Hi, I’m Buba Bayo
+# Hi, I’m Buba
 
 I’m a senior software engineer in Vancouver, Washington, with 10+ years of experience building web and mobile products. I led the team that shipped Beacon Building Products’ first customer mobile app. At QXO, I worked on what happens after a customer taps “buy,” from securing checkout to showing when a delivery will arrive.
 
